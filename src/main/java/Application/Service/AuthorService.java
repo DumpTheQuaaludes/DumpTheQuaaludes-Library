@@ -40,7 +40,7 @@ public class AuthorService {
      * @return all authors
      */
     public List<Author> getAllAuthors() {
-        return null;
+        return authorDAO.getAllAuthors();
     }
     /**
      * TODO: Use the AuthorDAO to persist an author. The given Author will not have an id provided.
@@ -48,7 +48,18 @@ public class AuthorService {
      * @param author an author object.
      * @return The persisted author if the persistence is successful.
      */
-    public Author addAuthor(Author author) {
-        return null;
+    public Author addAuthor(Author author)
+    {
+        List<Author> make_list = getAllAuthors();
+        
+        for(Author a : make_list)
+        {
+            if (a.getName() == author.getName())
+            {
+                return null;
+            }
+        }
+
+        return authorDAO.insertAuthor(author);
     }
 }
